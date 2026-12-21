@@ -3,6 +3,7 @@ import express from 'express'
 import cors from "cors"
 import cookieParser from "cookie-parser"
 import errorHandler from './middleware/error.middleware.js';
+import AdminRouter from './routes/admin.route.js';
 const app = express();
 app.use(cors({
     origin: true,
@@ -13,6 +14,8 @@ app.use(cookieParser())
 app.use(express.urlencoded())
 app.use(express.static("public"))
 app.use(errorHandler)
+
+app.use("/api/v1/admin",AdminRouter)
 
 app.get("/", (req, res) => {
     res.json({
